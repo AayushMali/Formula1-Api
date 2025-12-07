@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>2025 Drivers</title>
+  <style>
+    table {
+      width: 60%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f1f1;
+    }
+
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: Arial;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>2025 Formula 1 Driver Standings</h1>
+
+  <table>
+    <tr>
+      <th>POS</th>
+      <th>Driver</th>
+      <th>Team</th>
+      <th>Points</th>
+      <th>Wins</th>
+      <th>Code</th>
+      <th>Nationality</th>
+    </tr>
+
+    <% Drivers.forEach((d)=> { %>
+      <tr>
+        <td><%= d.position %></td>
+        <td><%= d.Driver.givenName + " " + d.Driver.familyName %></td>
+        <td><%= d.Constructors[0].name %></td>
+        <td><%= d.points %></td>
+        <td><%= d.wins %></td>
+        <td><%= d.Driver.code || "-" %></td>
+        <td><%= d.Driver.nationality %></td>
+      </tr>
+    <% }) %>
+
+  </table>
+
+</body>
+
+</html>

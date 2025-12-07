@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+        background-color: rgb(44, 44, 44);
+        color: white;
+    }
+    form {
+        margin-bottom: 20px;
+    }
+    input[type="text"] {
+        padding: 8px;
+        width: 200px;
+        margin-right: 10px;
+    }
+    button {
+        padding: 8px 16px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #45a049;
+    }</style>
+<body>
+    <h1>Formula 1</h1>
+    <form action="/driverDetail" method="post">
+        <label for="input">Enter Driver Name:</label>
+        <input type="text" id="input" name="input" required>
+        <button type="submit">Submit</button>
+    </form>
+    <% if (driverResult) { %>
+        <h2>Driver Details:</h2>
+        <p><strong>Driver ID:</strong> <%= driverResult.driverId %></p>
+        <p><strong>Name:</strong> <%= driverResult.givenName %> <%= driverResult.familyName %></p>
+        <p><strong>Date of Birth:</strong> <%= driverResult.dateOfBirth %></p>
+        <p><strong>Nationality:</strong> <%= driverResult.nationality %></p>
+    <% } %>
+</body>
+</html>
